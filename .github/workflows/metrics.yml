@@ -1,0 +1,36 @@
+name: GitHub Metrics
+
+on:
+  schedule:
+    # Codziennie o 04:00 czasu polskiego (03:00 UTC)
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Generuj ogólne statystyki
+        uses: lowlighter/metrics@latest
+        with:
+          filename: assets/github-stats.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: kdzwigal
+          template: classic
+          base: header, activity, repositories
+          config_timezone: Europe/Warsaw
+
+      - name: Generuj najpopularniejsze języki
+        uses: lowlighter/metrics@latest
+        with:
+          filename: assets/top-langs.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: kdzwigal
+          template: classic
+          base: ""
+          config_timezone: Europe/Warsaw
+          plugin_languages: yes
+          plugin_languages_limit: 8
+          plugin_languages_sections: most-used
